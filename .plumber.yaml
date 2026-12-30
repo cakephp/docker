@@ -1,0 +1,12 @@
+# What differs from Plumber's defaults for .github/workflows/plumber.yml:
+# https://github.com/getplumber/plumber/blob/main/defaultConfig/.plumber.yaml
+extends: plumber:default
+version: "2.0"
+
+github:
+  controls:
+    # The aquasecurity organization only answers allowed IP addresses, so on a
+    # GitHub runner Plumber can't read what aquasecurity/trivy-action runs and
+    # reports it as unverified (ISSUE-716). The action stays pinned by commit.
+    actionsMustNotExecuteMutableRemoteCode:
+      enabled: false
